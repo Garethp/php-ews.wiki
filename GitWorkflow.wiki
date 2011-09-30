@@ -1,0 +1,3 @@
+#labels Phase-Implementation,Status-WorkInProgress
+*This is a work in progress attempting to layout the proper workflow using git*
+= Introduction =
