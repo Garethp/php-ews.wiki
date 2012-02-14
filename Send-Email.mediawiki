@@ -27,8 +27,6 @@ class EwsSendEmail
 		
 		
 		$ews = new ExchangeWebServices($server, $username, $password);
-		
-		$request = new EWSType_CreateItemType();
 
 		$msg = new EWSType_MessageType();
 		
