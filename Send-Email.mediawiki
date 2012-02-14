@@ -1,7 +1,5 @@
 Here is an example of how to send a simple email message. 
 
-Note that the BodyTypeType class did not exist in the php-ews library. I've posted the code for that class also.
-
 ```php
 <?php
 require_once('ExchangeWebServices.php');
@@ -13,7 +11,6 @@ require_once('EWSType.php');
 require_once('EWSType/MessageType.php');
 require_once('EWSType/EmailAddressType.php');
 require_once('EWSType/BodyType.php');
-require_once('EWSType/BodyTypeType.php');
 require_once('EWSType/SingleRecipientType.php');
 require_once('EWSType/CreateItemType.php');
 require_once('EWSType/ArrayOfRecipientsType.php');
@@ -58,7 +55,7 @@ class EwsSendEmail
 		$msg->Subject = 'Test email message';
 		
 		$msg->Body = new EWSType_BodyType();
-		$msg->Body->BodyType = EWSType_BodyTypeType::HTML;
+		$msg->Body->BodyType = 'HTML';
 		$msg->Body->_ = '<p style="font-size: 18px; font-weight: bold;">Test email message from php ews library.</p>';
 		
 		$msgToSave = new EWSType_CreateItemType();
@@ -77,37 +74,5 @@ class EwsSendEmail
 	}
 }
 $page = new EwsSendEmail();
-?>
-```
-
-Code for BodyTypeType.php
-```php
-<?php
-/**
- * Definition of the BodyTypeType type
- * 
- */
-class EWSType_BodyTypeType extends EWSType {
-
-	/**
-	 * Text body type
-	 * 
-	 * @var string
-	 */
-	const TEXT = 'Text';
-	
-	/**
-	 * HTML body type
-	 * 
-	 * @var string
-	 */
-	const HTML = 'HTML';
-
-	/**
-	 * Constructor
-	 */
-	public function __construct() {
-	} // end function __construct()
-} // end class BodyType
 ?>
 ```
