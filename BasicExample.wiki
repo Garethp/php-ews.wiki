@@ -1,6 +1,3 @@
-#labels Featured
-#basic example of library usage
-
 = Basic Example =
 
 A lot of people have been asking for examples and documentation for this library.  I apologize for not having a full set of documentation at this point, but things have been a little busy.
@@ -8,7 +5,8 @@ A lot of people have been asking for examples and documentation for this library
 Below is an example of retrieving all folders nested within the inbox (non-recursive). A number of people seem to be able to find their way using this basic example
 
 
-{{{
+```php
+<?php
 $ews = new ExchangeWebServices($host, $username, $password);
 
 // start building the find folder request
@@ -30,4 +28,4 @@ $request->ParentFolderIds->DistinguishedFolderId->Id = EWSType_DistinguishedFold
 // make the actual call
 $response = $ews->FindFolder($request);
 echo '<pre>'.print_r($response, true).'</pre>';
-}}}
+```
