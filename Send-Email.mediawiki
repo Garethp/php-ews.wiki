@@ -84,7 +84,7 @@ Code for BodyTypeType.php
 ```php
 <?php
 /**
- * Definition of the BodyType type
+ * Definition of the BodyTypeType type
  * 
  */
 class EWSType_BodyTypeType extends EWSType {
