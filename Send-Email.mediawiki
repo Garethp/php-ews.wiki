@@ -56,7 +56,7 @@ class EwsSendEmail
 		
 		$msgToSave = new EWSType_CreateItemType();
 		$msgToSave->Items = new EWSType_NonEmptyArrayOfAllItemsType();
-		$msgToSave->Items->Message[] = $msg;
+		$msgToSave->Items->Message = $msg;
 		$msgToSave->MessageDisposition = 'SendAndSaveCopy';
 		$msgToSave->MessageDispositionSpecified = true;
 				
