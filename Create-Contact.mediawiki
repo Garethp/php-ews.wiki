@@ -1,12 +1,8 @@
-#summary Example of creating a contact
-#labels Featured,Examples
-
-= Create a Contact =
-
 Below is an example of how to create a contact. There are other options available when creating a contact, but this is just a basic example to get you going.
 
 
-{{{
+```php
+<?php
 $ews = new ExchangeWebServices($host, $username, $password);
 
 $request = new EWSType_CreateItemType();
@@ -57,4 +53,4 @@ $request->Items->Contact[] = $contact;
 
 $result = $ews->CreateItem($request);
 var_dump($result);
-}}}
+```
