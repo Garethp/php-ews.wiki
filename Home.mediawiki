@@ -1,6 +1,7 @@
 This library makes Microsoft Exchange 2007 Web Services easier to implement in PHP. This library requires PHP 5.2+ with the SOAP and cURL extensions installed. This library makes use of the NTLMSoapClient Class by Thomas Rabaix.
 
-## Current Status
+== Current Status ==
+
 * There is no official documentation yet, but there is a [[Basic Example]] in the wiki.
 * I have added an example of retrieving calendar events at RetrievingCalendarEvents.
 * I have added an example of adding contacts at CreateContact.
