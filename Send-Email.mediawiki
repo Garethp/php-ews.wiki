@@ -13,7 +13,6 @@ require_once('EWSType/EmailAddressType.php');
 require_once('EWSType/BodyType.php');
 require_once('EWSType/SingleRecipientType.php');
 require_once('EWSType/CreateItemType.php');
-require_once('EWSType/ArrayOfRecipientsType.php');
 require_once('EWSType/NonEmptyArrayOfAllItemsType.php');
 require_once('EWSType/ItemType.php');
 
@@ -30,7 +29,6 @@ class EwsSendEmail
 
 		$msg = new EWSType_MessageType();
 		
-		$msg->ToRecipients = new EWSType_ArrayOfRecipientsType();
 		$toAddresses = array();
 		$toAddresses[0] = new EWSType_EmailAddressType();
 		$toAddresses[0]->EmailAddress = 'john.harris@domain.com';
