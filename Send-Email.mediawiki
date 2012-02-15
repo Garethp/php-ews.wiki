@@ -54,13 +54,13 @@ class EwsSendEmail
 		$msg->Body->BodyType = 'HTML';
 		$msg->Body->_ = '<p style="font-size: 18px; font-weight: bold;">Test email message from php ews library.</p>';
 		
-		$msgToSave = new EWSType_CreateItemType();
-		$msgToSave->Items = new EWSType_NonEmptyArrayOfAllItemsType();
-		$msgToSave->Items->Message = $msg;
-		$msgToSave->MessageDisposition = 'SendAndSaveCopy';
-		$msgToSave->MessageDispositionSpecified = true;
+		$msgRequest = new EWSType_CreateItemType();
+		$msgRequest->Items = new EWSType_NonEmptyArrayOfAllItemsType();
+		$msgRequest->Items->Message = $msg;
+		$msgRequest->MessageDisposition = 'SendAndSaveCopy';
+		$msgRequest->MessageDispositionSpecified = true;
 				
-		$response = $ews->CreateItem($msgToSave);
+		$response = $ews->CreateItem($msgRequest);
 		var_dump($response);
 	}
 	
