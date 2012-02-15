@@ -1,4 +1,4 @@
-A simple example of how to send an email using impersonation. Before impersonation will work you need to add the impersonation rights to a user using powershell. See this article for more information http://msdn.microsoft.com/en-us/library/bb204095%28EXCHG.140%29.aspx
+An example of how to send an email using impersonation. Before impersonation will work you need to add the impersonation rights to a user using powershell. See this article for more information http://msdn.microsoft.com/en-us/library/bb204095%28EXCHG.140%29.aspx
 
 ```php
 <?php
