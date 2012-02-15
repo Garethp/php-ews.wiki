@@ -8,3 +8,4 @@ This library makes Microsoft Exchange 2007 Web Services easier to implement in P
 * Only retrieving and deleting messages and folders has been fully tested by me.
 * I am currently working to support both Exchange 2007 and 2010
 * An example of how to send a simple email has been added at [[Send Email]].
+* An example of how to send an email using impersonation has been added at [[Impersonation]].
