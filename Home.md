@@ -1,7 +1,7 @@
 This library makes Microsoft Exchange 2007 Web Services easier to implement in PHP. This library requires PHP 5.2+ with the SOAP and cURL extensions installed. This library makes use of the NTLMSoapClient Class by Thomas Rabaix.
 
 # Help Needed
-I am looking for somebody who is willing to donation an account on an exchange server that supports auto discovery. If you are interested, please [contact me](mailto:jamesiarmes@gmail.com).
+I am looking for somebody who is willing to donate an account on an exchange server that supports auto discovery. If you are interested, please [contact me](mailto:jamesiarmes@gmail.com).
 
 # Current Status
 
