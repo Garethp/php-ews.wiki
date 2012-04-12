@@ -5,11 +5,16 @@ I am looking for somebody who is willing to donate an account on an exchange ser
 
 # Current Status
 
-* There is no official documentation yet, but there is a [[Basic Example]] in the wiki.
-* I have added an example of retrieving calendar events at [[Retrieving Calendar Events]].
-* I have added an example of adding contacts at [[Create Contact]].
-* Only retrieving and deleting messages and folders has been fully tested by me.
 * I am currently working to support both Exchange 2007 and 2010
-* An example of how to send a simple email has been added at [[Send Email]].
-* An example of how to send an email using impersonation has been added at [[Impersonation]].
-* An example of how to send an email with an attachment has been added at [[Email Attachment]].
+* This project is under active development and there may still be resources that have not been completely implemented and tested. Contributions are welcome.
+* Several examples have been added as wiki pages.
+
+# Support
+All support should use the [issue queue](https://github.com/jamesiarmes/php-ews/issues). This allows the community to contribute to and benefit from questions or issues you may have. Any support requests sent to my email address will be directed here.
+
+# Contributions
+Contributions are always welcome!
+
+If you would like to contribute code please fork this repository and issue a pull requests against the master branch. It is recommended that you make any changes to your fork in a separate branch that you would then use for the pull request. If you would like to receive credit for your contribution outside of git, please add your name and email address (optional) to the CONTRIBUTORS.txt file.
+
+If you would like to contribute to the documentation, please feel free to update this wiki. I request that you do not make changes to this home page but other pages (including new ones) are fair game. Please leave a descriptive log message for any changes that you make.
