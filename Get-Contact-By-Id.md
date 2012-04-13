@@ -3,7 +3,7 @@
 $contact_id = ''; //e.g. AAAeABFuZHJleS5fdXByaDFub3ZAZnAtbWFyaW5lLlNvbQBGAAAAAACO4PBzuyEJTYBp5uGaRLNsBwA14Y7YwAwNSKAQKDMKwnWjAAIuTYgHAACUyTGM6SD5So28BizklbQLAAK4LwQBAAA=
 
 $ews = new ExchangeWebServices($host,  $user, $password);
-$request = new EWSType_FindItemType();
+$request = new EWSType_GetItemType();
 
 $request->ItemShape = new EWSType_ItemResponseShapeType();
 $request->ItemShape->BaseShape = EWSType_DefaultShapeNamesType::ALL_PROPERTIES;
