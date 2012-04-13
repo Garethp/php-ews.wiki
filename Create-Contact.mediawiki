@@ -51,7 +51,7 @@ $contact->ExtendedProperty = array();
 $property = new EWSType_ExtendedPropertyType();
 $property->ExtendedFieldURI->PropertyTag = '0x3A45'; 
 $property->ExtendedFieldURI->PropertyType = EWSType_MapiPropertyTypeType::STRING;
-$property->Value = $title;
+$property->Value = 'Mr.';
 $contact->ExtendedProperty[] = $property;
 
 // set the "file as" mapping to "first name last name"
