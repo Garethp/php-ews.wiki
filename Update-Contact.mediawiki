@@ -1,9 +1,12 @@
-```php
-// Define the contact to be updated.
-$contact_id = 'AAMkADE4N2NkZDRjLWZjY2EtNDNlNy04MjFlLTkzODAyZTMyMGVmOABGAAAAAACO4PBzuyEJTYBp5uGaRLNjBwA14Y7YwAwNSKAQKDMKwnWjAAIuTYgHAAA14Y7YwAwNSKAQKDMKwnWjAAzXqtFxAAA=';
-$contact_change_key = 'EQAAABYAAAA14Y7YwAwNSKAQKDMKwnWjAAzXrGNb';
+This example shows example on how to update 3 types of fields: simple, indexed and extended
 
-//$ews = new ExchangeWebServices($host, $username, $password, $version);
+```php
+<?php
+// Define the contact to be updated.
+$contact_id = '<existing contact id>';
+$contact_change_key = '<existing contact change key>';
+
+$ews = new ExchangeWebServices($host, $username, $password, $version);
 
 $request = new EWSType_UpdateItemType();
 
@@ -72,11 +75,10 @@ $field->Contact = $contact;
 
 $change->Updates->SetItemField[] = $field;
 
-
 // Set all changes
 $request->ItemChanges[] = $change;
 
 // Send request
 $response = $ews->UpdateItem($request);
-var_dump($response);
+echo '<pre>'.print_r($response, true).'</pre>';
 ```
