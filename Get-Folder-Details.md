@@ -1,7 +1,7 @@
 ```php
 <?php
 // NOTE: mind the version of exchange you are connecting to...
-// $ews = new ExchangeWebServices($host, $username, $password, ExchangeWebServices::VERSION_2007_SP1);
+$ews = new ExchangeWebServices($host, $username, $password, ExchangeWebServices::VERSION_2007_SP1);
 
 $request = new EWSType_GetFolderType();
 $request->FolderShape = new EWSType_FolderResponseShapeType();
