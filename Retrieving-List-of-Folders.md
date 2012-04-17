@@ -21,7 +21,7 @@ $request->ParentFolderIds = new EWSType_NonEmptyArrayOfBaseFolderIdsType();
 $request->ParentFolderIds->DistinguishedFolderId = new EWSType_DistinguishedFolderIdType();
 $request->ParentFolderIds->DistinguishedFolderId->Id = EWSType_DistinguishedFolderIdNameType::PUBLIC_FOLDERS_ROOT;
 
-// if you know exact folder name, then use this piece of code instead. For example
+// if you know exact folder id, then use this piece of code instead. For example
 // $folder_id = 'AAKkADE4N2NkZDRjLWZjY2EtNDNlFy04MjFlLTkzODAyXTMyMGVmOABGAAAAAACO4PBzuy...';
 // $request->ParentFolderIds->FolderId = new EWSType_FolderIdType();
 // $request->ParentFolderIds->FolderId->Id = $folder_id;
@@ -30,6 +30,4 @@ $request->ParentFolderIds->DistinguishedFolderId->Id = EWSType_DistinguishedFold
 $response = $ews->FindFolder($request);
 
 echo '<pre>'.print_r($response, true).'</pre>';
-
-return $response;
 ```
