@@ -10,7 +10,7 @@ I am looking for somebody who is willing to donate an account on an exchange ser
 * Several examples have been added as wiki pages.
 
 # Support
-All support should use the [issue queue](https://github.com/jamesiarmes/php-ews/issues). This allows the community to contribute to and benefit from questions or issues you may have. Any support requests sent to my email address will be directed here.
+All questions should use the [issue queue](https://github.com/jamesiarmes/php-ews/issues). This allows the community to contribute to and benefit from questions or issues you may have. Any support requests sent to my email address will be directed here.
 
 # Contributions
 Contributions are always welcome!
