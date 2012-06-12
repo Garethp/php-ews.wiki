@@ -1,8 +1,5 @@
 This library makes Microsoft Exchange 2007 Web Services easier to implement in PHP. This library requires PHP 5.2+ with the SOAP and cURL extensions installed. This library makes use of the NTLMSoapClient Class by Thomas Rabaix.
 
-# Help Needed
-I am looking for somebody who is willing to donate an account on an exchange server that supports auto discovery. If you are interested, please [contact me](mailto:jamesiarmes@gmail.com).
-
 # Current Status
 
 * I am currently working to support both Exchange 2007 and 2010
@@ -15,6 +12,6 @@ All questions should use the [issue queue](https://github.com/jamesiarmes/php-ew
 # Contributions
 Contributions are always welcome!
 
-If you would like to contribute code please fork this repository and issue a pull request against the master branch. It is recommended that you make any changes to your fork in a separate branch that you would then use for the pull request. If you would like to receive credit for your contribution outside of git, please add your name and email address (optional) to the CONTRIBUTORS.txt file.
+If you would like to contribute code please fork this repository and issue a pull request against the master branch. It is recommended that you make any changes to your fork in a separate branch that you would then use for the pull request. If you would like to receive credit for your contribution outside of git, please add your name and email address (optional) to the CONTRIBUTORS.txt file. All contributions should follow the [PSR-1](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-1-basic-coding-standard.md) and [PSR-2](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md) coding standards.
 
 If you would like to contribute to the documentation, please feel free to update this wiki. I request that you do not make changes to this home page but other pages (including new ones) are fair game. Please leave a descriptive log message for any changes that you make.
