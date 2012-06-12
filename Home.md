@@ -1,4 +1,4 @@
-This library makes Microsoft Exchange 2007 Web Services easier to implement in PHP. This library requires PHP 5.2+ with the SOAP and cURL extensions installed. This library makes use of the NTLMSoapClient Class by Thomas Rabaix.
+This library makes Microsoft Exchange 2007 and 2010 Web Services easier to implement in PHP. This library requires PHP 5.2+ with the SOAP and cURL extensions installed. This library makes use of the NTLMSoapClient Class by Thomas Rabaix.
 
 # Current Status
 
