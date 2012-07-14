@@ -28,3 +28,4 @@ $request->SortOrder->FieldOrder[] = $order;
 
 $response = $ews->FindItem($request);
 echo '<pre>'.print_r($response, true).'</pre>';
+```
