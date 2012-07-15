@@ -1,4 +1,4 @@
-This example demonstrates how to retrieve the message of a body.
+This example demonstrates how to retrieve the parts of a body.
 ```php
 <?php
 $ews = new ExchangeWebServices($host, $username, $password, $version);
@@ -7,7 +7,8 @@ $message_id = 'your message id here';
 // Build the body request.
 $request = new EWSType_GetItemType();
 $request->ItemShape = new EWSType_ItemResponseShapeType();
-$request->ItemShape->BaseShape = EWSType_DefaultShapeNamesType::ID_ONLY;
+$request->ItemShape->BaseShape = EWSType_DefaultShapeNamesType::ALL_PROPERTIES;
+// You can get the body as HTML, text or "best".
 $request->ItemShape->BodyType = EWSType_BodyTypeResponseType::HTML;
 
 // Add the body property.
@@ -28,13 +29,14 @@ $response = $ews->GetItem($request);
 var_dump($response);
 ```
 
-You could retrieve the body for multiple messages by adding a `ItemIdType` for each for each to `$request->ItemIds->ItemId`. In the example below, assume that `$messages_response` is the result of a `FindItem` request for messages. See the [Email: Get List](https://github.com/jamesiarmes/php-ews/wiki/Email:-Get-List) wiki page for more information on retrieving a list of email messages.
+You could retrieve the parts for multiple messages by adding a `ItemIdType` for each for each to `$request->ItemIds->ItemId`. In the example below, assume that `$messages_response` is the result of a `FindItem` request for messages. See the [Email: Get List](https://github.com/jamesiarmes/php-ews/wiki/Email:-Get-List) wiki page for more information on retrieving a list of email messages.
 ```php
 <?php
 // Build the body request.
 $body_request = new EWSType_GetItemType();
 $body_request->ItemShape = new EWSType_ItemResponseShapeType();
-$body_request->ItemShape->BaseShape = EWSType_DefaultShapeNamesType::ID_ONLY;
+$body_request->ItemShape->BaseShape = EWSType_DefaultShapeNamesType::ALL_PROPERTIES;
+// You can get the body as HTML, text or "best".
 $body_request->ItemShape->BodyType = EWSType_BodyTypeResponseType::HTML;
 
 // Add the body property.
