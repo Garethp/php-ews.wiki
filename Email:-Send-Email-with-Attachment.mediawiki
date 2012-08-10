@@ -75,6 +75,7 @@ class EwsSendEmail
 		// Attach files to message
 		$attRequest = new EWSType_CreateAttachmentType();
 		$attRequest->ParentItemId = $msgResponseItems->Message->ItemId;
+                $attRequest->Attachments = new NonEmptyArrayOfAttachmentsType();
 		$attRequest->Attachments->FileAttachment = $attachments;
 		
 		$attResponse = $ews->CreateAttachment($attRequest);
@@ -87,6 +88,7 @@ class EwsSendEmail
 		
 		// Send and save message
 		$msgSendRequest = new EWSType_SendItemType();
+                $msgSendRequest->ItemIds = new EWSType_NonEmptyArrayOfBaseItemIdsType();
 		$msgSendRequest->ItemIds->ItemId = $msgItemId;
 		$msgSendRequest->SavedItemFolderId = new EWSType_TargetFolderIdType();
 		$sentItemsFolder = new EWSType_DistinguishedFolderIdType();
