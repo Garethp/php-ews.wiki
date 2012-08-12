@@ -23,6 +23,7 @@ require_once('EWSType/SendItemType.php');
 require_once('EWSType/ItemIdType.php');
 require_once('EWSType/TargetFolderIdType.php');
 require_once('EWSType/DistinguishedFolderIdType.php');
+require_once('EWSType/NonEmptyArrayOfAttachmentsType.php');
 
 class EwsSendEmail
 {
@@ -75,7 +76,7 @@ class EwsSendEmail
 		// Attach files to message
 		$attRequest = new EWSType_CreateAttachmentType();
 		$attRequest->ParentItemId = $msgResponseItems->Message->ItemId;
-                $attRequest->Attachments = new NonEmptyArrayOfAttachmentsType();
+                $attRequest->Attachments = new EWSType_NonEmptyArrayOfAttachmentsType();
 		$attRequest->Attachments->FileAttachment = $attachments;
 		
 		$attResponse = $ews->CreateAttachment($attRequest);
