@@ -19,6 +19,6 @@ If you would like to contribute code please fork this repository and issue a pul
 If you would like to contribute to the documentation, please feel free to update this wiki. I request that you do not make changes to this home page but other pages (including new ones) are fair game. Please leave a descriptive log message for any changes that you make.
 
 ## Other Contributions
-Have you found this library helpful? Why not take a minute to endorse my hard work on [coderwall]((http://coderwall.com)! Just click the badge below:
+Have you found this library helpful? Why not take a minute to endorse my hard work on [coderwall](http://coderwall.com)! Just click the badge below:
 
 [![](http://api.coderwall.com/jamesiarmes/endorsecount.png)](http://coderwall.com/jamesiarmes)
