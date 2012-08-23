@@ -6,7 +6,7 @@ This example shows how to retrieve a list of folders given its parent folder. No
 $ews = new ExchangeWebServices($host, $username, $password, ExchangeWebServices::VERSION_2007_SP1);
 
 $request = new EWSType_FindFolderType();
-$request->Traversal = EWSType_FolderQueryTraversalType::SHALLOW;
+$request->Traversal = EWSType_FolderQueryTraversalType::SHALLOW; // use EWSType_FolderQueryTraversalType::DEEP for subfolders too
 $request->FolderShape = new EWSType_FolderResponseShapeType();
 $request->FolderShape->BaseShape = EWSType_DefaultShapeNamesType::ALL_PROPERTIES;
 
@@ -19,7 +19,7 @@ $request->ParentFolderIds = new EWSType_NonEmptyArrayOfBaseFolderIdsType();
 
 // use a distinguished folder name to find folders inside it
 $request->ParentFolderIds->DistinguishedFolderId = new EWSType_DistinguishedFolderIdType();
-$request->ParentFolderIds->DistinguishedFolderId->Id = EWSType_DistinguishedFolderIdNameType::PUBLIC_FOLDERS_ROOT;
+$request->ParentFolderIds->DistinguishedFolderId->Id = EWSType_DistinguishedFolderIdNameType::MESSAGE_FOLDERS_ROOT;
 
 // if you know exact folder id, then use this piece of code instead. For example
 // $folder_id = 'AAKkADE4N2NkZDRjLWZjY2EtNDNlFy04MjFlLTkzODAyXTMyMGVmOABGAAAAAACO4PBzuy...';
