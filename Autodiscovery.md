@@ -19,7 +19,9 @@ If the static function fails, another way of obtaining the server address is dir
 <?php
 $ews = new ExchangeWebServices($server, $email_with_at_sign, $password);
 ```
-Autodiscovery can also be performed on the iPhone using the Exchnage service in Settings->Mail. One last attempt would be to use `$server = 'outlook.com'` since some institutions host their Exchange on the Outlook website directly. 
+Autodiscovery can also be performed on the iPhone using the Exchnage service in Settings->Mail. 
+
+Additionally, one last attempt would be to use `$server = 'outlook.com'` since some institutions host their Exchange on the Outlook website directly. 
 
 For more information in the Exchange Autodiscovery implementation, see the following resources:
 * http://technet.microsoft.com/en-us/library/bb332063(EXCHG.80).aspx
