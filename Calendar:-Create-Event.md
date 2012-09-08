@@ -16,7 +16,7 @@ $request->Items->CalendarItem->Start = $date->format('c');
 $date->modify('+1 hour');
 $request->Items->CalendarItem->End = $date->format('c');
 
-// Set no reminders
+// Set no reminders, if this is not set, the default is 15 minutes
 $request->Items->CalendarItem->ReminderMinutesBeforeStart = 0;
 $request->Items->CalendarItem->ReminderSet = true;
 
