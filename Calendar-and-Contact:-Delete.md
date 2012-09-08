@@ -31,5 +31,3 @@ $response = $ews->DeleteItem($request);
 var_dump($response);
 ?>
 ```
-
-See [ Calendar: Get List](https://github.com/jamesiarmes/php-ews/wiki/Calendar:-Get-List) for obtaining Id and ChangeKey.
