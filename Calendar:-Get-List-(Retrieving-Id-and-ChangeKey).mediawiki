@@ -28,7 +28,7 @@ $request->ParentFolderIds->DistinguishedFolderId->Id = EWSType_DistinguishedFold
 // Send request
 $response = $ews->FindItem($request);
 
-// Loop through each item if more than one event was found in the timeframe specified
+// Loop through each item if event(s) were found in the timeframe specified
 if ($response->ResponseMessages->FindItemResponseMessage->RootFolder->TotalItemsInView > 0){
     $events = $response->ResponseMessages->FindItemResponseMessage->RootFolder->Items->CalendarItem;
     foreach ($events as $event){
