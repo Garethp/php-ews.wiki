@@ -16,6 +16,10 @@ $request->Items->CalendarItem->Start = $date->format('c');
 $date->modify('+1 hour');
 $request->Items->CalendarItem->End = $date->format('c');
 
+// Set no reminders
+$request->Items->CalendarItem->ReminderMinutesBeforeStart = 0;
+$request->Items->CalendarItem->ReminderSet = true;
+
 // Build the body.
 $request->Items->CalendarItem->Body = new EWSType_BodyType();
 $request->Items->CalendarItem->Body->BodyType = EWSType_BodyTypeType::HTML;
