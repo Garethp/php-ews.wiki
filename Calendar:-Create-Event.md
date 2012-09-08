@@ -16,9 +16,11 @@ $request->Items->CalendarItem->Start = $date->format('c');
 $date->modify('+1 hour');
 $request->Items->CalendarItem->End = $date->format('c');
 
-// Set no reminders (if this is not set, the default is 15 minutes)
-$request->Items->CalendarItem->ReminderMinutesBeforeStart = 0;
-$request->Items->CalendarItem->ReminderSet = true;
+// Set no reminders
+$request->Items->CalendarItem->ReminderIsSet = false;
+
+// Or use this to specify when reminder is displayed (if this is not set, the default is 15 minutes)
+$request->Items->CalendarItem->ReminderMinutesBeforeStart = 15;
 
 // Build the body.
 $request->Items->CalendarItem->Body = new EWSType_BodyType();
