@@ -21,7 +21,7 @@ $item = new EWSType_ItemIdType();
 $item->Id = $event_id;
 $item->ChangeKey = $event_change_key;
 
-// We can use this to mass delete but in this case its just one item
+// We can use this to mass delete but in this case it's just one item
 $items = new EWSType_NonEmptyArrayOfBaseItemIdsType();
 $items->ItemId = $item;
 $request->ItemIds = $items;
