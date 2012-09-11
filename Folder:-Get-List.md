@@ -19,7 +19,7 @@ $request->ParentFolderIds = new EWSType_NonEmptyArrayOfBaseFolderIdsType();
 
 // use a distinguished folder name to find folders inside it
 $request->ParentFolderIds->DistinguishedFolderId = new EWSType_DistinguishedFolderIdType();
-$request->ParentFolderIds->DistinguishedFolderId->Id = EWSType_DistinguishedFolderIdNameType::MESSAGE_FOLDERS_ROOT;
+$request->ParentFolderIds->DistinguishedFolderId->Id = EWSType_DistinguishedFolderIdNameType::MESSAGE_FOLDER_ROOT;
 
 // if you know exact folder id, then use this piece of code instead. For example
 // $folder_id = 'AAKkADE4N2NkZDRjLWZjY2EtNDNlFy04MjFlLTkzODAyXTMyMGVmOABGAAAAAACO4PBzuy...';
