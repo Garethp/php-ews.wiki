@@ -9,8 +9,12 @@ $request = new EWSType_CreateItemType();
 $request->Items = new EWSType_NonEmptyArrayOfAllItemsType();
 $request->Items->CalendarItem = new EWSType_CalendarItemType();
 
-// Set the basics.
+// Set the subject.
 $request->Items->CalendarItem->Subject = 'Basic Calendar Item Insertion';
+
+// Set the start and end times. For Exchange 2007, you need to include the timezone offset.
+// For Exchange 2010, you should set the StartTimeZone and EndTimeZone properties. See below for
+// an example.
 $date = new DateTime('8:00 AM');
 $request->Items->CalendarItem->Start = $date->format('c');
 $date->modify('+1 hour');
@@ -47,4 +51,117 @@ $request->Items->CalendarItem->Importance->_ = EWSType_ImportanceChoicesType::NO
 $request->SendMeetingInvitations = EWSType_CalendarItemCreateOrDeleteOperationType::SEND_TO_NONE;
 
 $response = $ews->CreateItem($request);
+```
+
+In Exchange 2010, the start and end times should be set without the timezone offset. Instead, you should set the StartTimeZone and EndTimeZone properties. To retrieve timezone definitions from you server, see [Timezone: Retrieving Timezone Definitions](https://github.com/jamesiarmes/php-ews/wiki/Timezone:-Retrieving-Timezone-Definitions).
+```php
+<?php
+// Set the start and end times.
+$date = new DateTime('8:00 AM');
+$request->Items->CalendarItem->Start = $date->format('Y-m-d\TH:i:s');
+$date->modify('+1 hour');
+$request->Items->CalendarItem->End = $date->format('Y-m-d\TH:i:s');
+
+// Build the timezone definition and set it as the StartTimeZone.
+$request->Items->CalendarItem->StartTimeZone = new EWSType_TimeZoneDefinitionType();
+$request->Items->CalendarItem->StartTimeZone->Id = 'Eastern Standard Time';
+$request->Items->CalendarItem->StartTimeZone->Periods = new EWSType_NonEmptyArrayOfPeriodsType();
+
+$period = new EWSType_PeriodType();
+$period->Bias =  'PT5H';
+$period->Name = 'Standard';
+$period->Id = 'trule:Microsoft/Registry/Eastern Standard Time/2006-Standard';
+$request->Items->CalendarItem->StartTimeZone->Periods->Period[] = $period;
+
+$period = new EWSType_PeriodType();
+$period->Bias =  'PT4H';
+$period->Name = 'Daylight';
+$period->Id = 'trule:Microsoft/Registry/Eastern Standard Time/2006-Daylight';
+$request->Items->CalendarItem->StartTimeZone->Periods->Period[] = $period;
+
+$period = new EWSType_PeriodType();
+$period->Bias =  'PT5H';
+$period->Name = 'Standard';
+$period->Id = 'trule:Microsoft/Registry/Eastern Standard Time/2007-Standard';
+$request->Items->CalendarItem->StartTimeZone->Periods->Period[] = $period;
+
+$period = new EWSType_PeriodType();
+$period->Bias =  'PT4H';
+$period->Name = 'Daylight';
+$period->Id = 'trule:Microsoft/Registry/Eastern Standard Time/2007-Daylight';
+$request->Items->CalendarItem->StartTimeZone->Periods->Period[] = $period;
+
+$request->Items->CalendarItem->StartTimeZone->TransitionsGroups = new EWSType_ArrayOfTransitionsGroupsType();
+$request->Items->CalendarItem->StartTimeZone->TransitionsGroups->TransitionsGroup = array();
+
+$group = new EWSType_ArrayOfTransitionsGroupsType();
+$group->Id = 0;
+
+$transition = new EWSType_RecurringDayTransitionType();
+$transition->To = new EWSType_TransitionTargetType();
+$transition->To->_ = 'trule:Microsoft/Registry/Eastern Standard Time/2006-Daylight';
+$transition->To->Kind = new EWSType_KindType();
+$transition->To->Kind->_ = EWSType_KindType::PERIOD;
+$transition->TimeOffset = 'PT2H';
+$transition->Month = 4;
+$transition->Occurrence = new EWSType_OccurrenceType();
+$transition->Occurrence->_ = EWSType_OccurrenceType::FIRST_FROM_BEGINNING;
+$transition->DayOfWeek = new EWSType_DayOfWeekType();
+$transition->DayOfWeek->_ = EWSType_DayOfWeekType::SUNDAY;
+$group->RecurringDayTransition[] = $transition;
+
+$transition = new EWSType_RecurringDayTransitionType();
+$transition->To = new EWSType_TransitionTargetType();
+$transition->To->_ = 'trule:Microsoft/Registry/Eastern Standard Time/2006-Standard';
+$transition->To->Kind = new EWSType_KindType();
+$transition->To->Kind->_ = EWSType_KindType::PERIOD;
+$transition->TimeOffset = 'PT2H';
+$transition->Month = 10;
+$transition->Occurrence = new EWSType_OccurrenceType();
+$transition->Occurrence->_ = EWSType_OccurrenceType::FIRST_FROM_END;
+$transition->DayOfWeek = new EWSType_DayOfWeekType();
+$transition->DayOfWeek->_ = EWSType_DayOfWeekType::SUNDAY;
+$group->RecurringDayTransition[] = $transition;
+$request->Items->CalendarItem->StartTimeZone->TransitionsGroups->TransitionsGroup[] = $group;
+
+$group = new EWSType_ArrayOfTransitionsGroupsType();
+$group->Id = 1;
+
+$transition = new EWSType_RecurringDayTransitionType();
+$transition->To = new EWSType_TransitionTargetType();
+$transition->To->_ = 'trule:Microsoft/Registry/Eastern Standard Time/2006-Daylight';
+$transition->To->Kind = new EWSType_KindType();
+$transition->To->Kind->_ = EWSType_KindType::PERIOD;
+$transition->TimeOffset = 'PT2H';
+$transition->Month = 3;
+$transition->Occurrence = new EWSType_OccurrenceType();
+$transition->Occurrence->_ = EWSType_OccurrenceType::FIRST_FROM_BEGINNING;
+$transition->DayOfWeek = new EWSType_DayOfWeekType();
+$transition->DayOfWeek->_ = EWSType_DayOfWeekType::SUNDAY;
+$group->RecurringDayTransition[] = $transition;
+
+$transition = new EWSType_RecurringDayTransitionType();
+$transition->To = new EWSType_TransitionTargetType();
+$transition->To->_ = 'trule:Microsoft/Registry/Eastern Standard Time/2006-Standard';
+$transition->To->Kind = new EWSType_KindType();
+$transition->To->Kind->_ = EWSType_KindType::PERIOD;
+$transition->TimeOffset = 'PT2H';
+$transition->Month = 11;
+$transition->Occurrence = new EWSType_OccurrenceType();
+$transition->Occurrence->_ = EWSType_OccurrenceType::FIRST_FROM_END;
+$transition->DayOfWeek = new EWSType_DayOfWeekType();
+$transition->DayOfWeek->_ = EWSType_DayOfWeekType::SUNDAY;
+$group->RecurringDayTransition[] = $transition;
+$request->Items->CalendarItem->StartTimeZone->TransitionsGroups->TransitionsGroup[] = $group;
+
+
+$request->Items->CalendarItem->StartTimeZone->Transitions = new EWSType_ArrayOfTransitionsType();
+$request->Items->CalendarItem->StartTimeZone->Transitions->Transition = new EWSType_TransitionType();
+$request->Items->CalendarItem->StartTimeZone->Transitions->Transition->To = new EWSType_TransitionTargetType();
+$request->Items->CalendarItem->StartTimeZone->Transitions->Transition->To->_ = 0;
+$request->Items->CalendarItem->StartTimeZone->Transitions->Transition->To->Kind = new EWSType_KindType();
+$request->Items->CalendarItem->StartTimeZone->Transitions->Transition->To->Kind = EWSType_KindType::GROUP;
+
+// The EndTimeZone is the same so just clone the StartTimeZone.
+$request->Items->CalendarItem->EndTimeZone = clone $request->Items->CalendarItem->StartTimeZone;
 ```
