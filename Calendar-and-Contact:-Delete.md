@@ -11,7 +11,7 @@ $event_change_key = '<existing contact change key>';
 
 // Define the delete item class
 $request = new EWSType_DeleteItemType();
-// Send to trash can, or use EWSType_DisposalType::HARD-DELETE instead to bypass the bin directly
+// Send to trash can, or use EWSType_DisposalType::HARD_DELETE instead to bypass the bin directly
 $request->DeleteType = EWSType_DisposalType::MOVE_TO_DELETED_ITEMS;
 // Inform no one who shares the item that it has been deleted
 $request->SendMeetingCancellations = EWSType_CalendarItemCreateOrDeleteOperationType::SEND_TO_NONE;
