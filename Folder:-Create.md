@@ -3,7 +3,7 @@ Use the following to create a folder.  You can make it a subfolder of a Distingu
 $request = new EWSType_CreateFolderType();
 $request->Folders = new EWSType_NonEmptyArrayOfBaseFolderIdsType();
 $request->Folders->Folder = new EWSType_FolderType();
-$request->Folders->Folder->DisplayName = "TestFolder";
+$request->Folders->Folder->DisplayName = 'TestFolder';
 $request->Folders->Folder->FolderClass = 'IPF.Note';
 $request->ParentFolderId = new EWSType_NonEmptyArrayOfBaseFolderIdsType();
 $request->ParentFolderId->FolderId->Id = 'AAMkAGE0O..../MSAAA=';
