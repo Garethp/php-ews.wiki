@@ -24,7 +24,7 @@ spl_autoload_register(
 $host = '';
 $username = ''; 
 $password = '';
-$user = '';
+$user = ''; // user@domain.com
 
 $ews = new ExchangeWebServices($host, $username, $password, ExchangeWebServices::VERSION_2007_SP1);
 
@@ -45,7 +45,7 @@ $request->TimeZone->DaylightTime->DayOfWeek = 'Sunday';
 $request->MailboxDataArray = new EWSType_ArrayOfMailboxData();
 $request->MailboxDataArray->MailboxData = new EWSType_MailboxData();
 $request->MailboxDataArray->MailboxData->Email = new EWSType_EmailAddress();
-$request->MailboxDataArray->MailboxData->Email->Address = "$user@domain.com";
+$request->MailboxDataArray->MailboxData->Email->Address = $user;
 $request->MailboxDataArray->MailboxData->Email->RoutingType = 'SMTP';
 $request->MailboxDataArray->MailboxData->AttendeeType = 'Required';
 $request->MailboxDataArray->MailboxData->ExcludeConflicts = false;
