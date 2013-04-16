@@ -1,6 +1,6 @@
 The following examples demonstrate how to use single search expressions to create a simple search for items.
 
-All examples are in the context of a search for contacts and imply the following prior to each sample. See [Contact: Get List](https://github.com/jamesiarmes/php-ews/wiki/Contact:-Get-List) for more information on searchnig for contacts.
+All examples are in the context of a search for contacts and imply the following prior to each sample. See [Contact: Get List](https://github.com/jamesiarmes/php-ews/wiki/Contact:-Get-List) for more information on searching for contacts.
 
 ```php
 <?php
