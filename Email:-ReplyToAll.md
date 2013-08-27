@@ -36,4 +36,4 @@
 **Before using this, we need to edit the EWSType/MessageType.php**.
 Add the below line at the end of the class just before the Class closing Tag:
 
-`public $NewBodyContent;`
+```public $NewBodyContent;```
