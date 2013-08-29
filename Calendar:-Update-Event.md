@@ -2,8 +2,8 @@ This example shows how to update an existing event.
 ```php
 <?php
 // Define the event to be updated.
-$event_id = '<existing contact id>';
-$event_change_key = '<existing contact change key>';
+$event_id = '<existing event id>';
+$event_change_key = '<existing event change key>';
 
 $ews = new ExchangeWebServices($host, $username, $password, $version);
 
