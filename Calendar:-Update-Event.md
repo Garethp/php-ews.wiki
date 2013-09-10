@@ -17,11 +17,20 @@ $change->ItemId = new EWSType_ItemIdType();
 $change->ItemId->Id = $event_id;
 $change->ItemId->ChangeKey = $event_change_key;
 
+//Update Subject Property
 $field = new EWSType_SetItemFieldType();
 $field->FieldURI = new EWSType_PathToUnindexedFieldType();
 $field->FieldURI->FieldURI = 'item:Subject';
 $field->CalendarItem = new EWSType_CalendarItemType();
 $field->CalendarItem->Subject = 'New Subject';
+$change->Updates->SetItemField[] = $field;
+
+//Update Start Property
+$field = new EWSType_SetItemFieldType();
+$field->FieldURI = new EWSType_PathToUnindexedFieldType();
+$field->FieldURI->FieldURI = 'calendar:Start';
+$field->CalendarItem = new EWSType_CalendarItemType();
+$field->CalendarItem->Start = '2013-09-12T05:00:00+00:00';
 $change->Updates->SetItemField[] = $field;
 
 $request->ItemChanges[] = $change;
