@@ -63,4 +63,4 @@ Exchange versions are: ExchangeWebServices::VERSION_2007(_SP1, _SP2, _SP3) or Ex
 		$lastItemInRange = $rootFolder->IncludesLastItemInRange;
 		
 		$i++;
-	}`
+	}
