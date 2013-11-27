@@ -1,4 +1,5 @@
 Example to show how to get email list by page(limit).
+
 Exchange versions are: ExchangeWebServices::VERSION_2007(_SP1, _SP2, _SP3) or ExchangeWebServices::VERSION_2010(_SP1, _SP2)
 
         $ews = new ExchangeWebServices($host, $username, $password, $versionOfExchange);
