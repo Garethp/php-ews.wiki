@@ -14,7 +14,7 @@ $request->Traversal = EWSType_ItemQueryTraversalType::SHALLOW;
 	
 // Limits the number of items retrieved
 $request->IndexedPageItemView = new EWSType_IndexedPageViewType();
-$request->IndexedPageItemView->BasePoint = "Begining";
+$request->IndexedPageItemView->BasePoint = "Beginning";
 $request->IndexedPageItemView->Offset = 0; // Item number you want to start at
 $request->IndexedPageItemView->MaxEntriesReturned = 1000; // Numer of items to return in total
 
