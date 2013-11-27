@@ -11,10 +11,11 @@ Exchange versions are: ExchangeWebServices::VERSION_2007(_SP1, _SP2, _SP3) or Ex
 	
 	$request->Traversal = EWSType_ItemQueryTraversalType::SHALLOW;
 	
+	// Limits the number of items retrieved
 	$request->IndexedPageItemView = new EWSType_IndexedPageViewType();
-	$request->IndexedPageItemView->BasePoint = "End";
-	$request->IndexedPageItemView->Offset = 0;
-	$request->IndexedPageItemView->MaxEntriesReturned = 1000;
+	$request->IndexedPageItemView->BasePoint = "Begining";
+	$request->IndexedPageItemView->Offset = 0; // Item number you want to start at
+	$request->IndexedPageItemView->MaxEntriesReturned = 1000; // Numer of items to return in total
 	
 	$request->ParentFolderIds = new EWSType_NonEmptyArrayOfBaseFolderIdsType();
 	$request->ParentFolderIds->DistinguishedFolderId = new EWSType_DistinguishedFolderIdType();
