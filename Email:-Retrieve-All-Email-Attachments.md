@@ -33,6 +33,8 @@ if( $response->ResponseMessages->GetItemResponseMessage->ResponseCode == 'NoErro
 
         foreach($attachments as $attachment) {
             $request = new EWSType_GetAttachmentType();
+            $request -> AttachmentIds = new EWSType_NonEmptyArrayOfRequestAttachmentIdsType();
+            $request -> AttachmentIds -> AttachmentId = new EWSType_RequestAttachmentIdType();
             $request->AttachmentIds->AttachmentId = $attachment->AttachmentId;
             $response = $ews->GetAttachment($request);
 
