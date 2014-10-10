@@ -35,7 +35,7 @@ if( $response->ResponseMessages->GetItemResponseMessage->ResponseCode == 'NoErro
             $request = new EWSType_GetAttachmentType();
             $request -> AttachmentIds = new EWSType_NonEmptyArrayOfRequestAttachmentIdsType();
             $request -> AttachmentIds -> AttachmentId = new EWSType_RequestAttachmentIdType();
-            $request->AttachmentIds->AttachmentId = $attachment->AttachmentId;
+            $request->AttachmentIds->AttachmentId->Id = $attachment->AttachmentId;
             $response = $ews->GetAttachment($request);
 
             // Assuming response was successful ...
