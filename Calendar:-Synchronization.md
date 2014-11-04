@@ -1,3 +1,5 @@
+More information on the topic can be found here: http://msdn.microsoft.com/en-us/library/office/ee693003(v=exchg.80).aspx
+
     // Define EWS
     $ews = new ExchangeWebServices($host, $username, $password, $version);
     
