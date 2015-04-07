@@ -45,7 +45,7 @@ if(!isset($response->ResponseMessages->FindItemResponseMessage->RootFolder))
 	die("<h3 style='text-align: center;'>Email</h3>" . $responseMessage->MessageText . "<br /><br />" . $responseMessage->ResponseCode);
 }
 else
-	$totalItems = $response->ResponseMessages->FindItemResponseMessage->RootFolder-TotalItemsInView;
+	$totalItems = $response->ResponseMessages->FindItemResponseMessage->RootFolder->TotalItemsInView;
 
 $emails = array();
 
