@@ -121,7 +121,16 @@ $request->Restriction->IsEqualTo->FieldURIOrConstant = new EWSType_FieldURIOrCon
 $request->Restriction->IsEqualTo->FieldURIOrConstant->FieldURI = new EWSType_PathToUnindexedFieldType();
 $request->Restriction->IsEqualTo->FieldURIOrConstant->FieldURI->FieldURI = 'contacts:Surname';
 ```
-
+If you want to search for only emails with attachments. Please consider the following codes.
+```php
+$request->Restriction = new EWSType_RestrictionType();
+$request->Restriction->IsEqualTo = new EWSType_IsEqualToType();
+$request->Restriction->IsEqualTo->FieldURI = new EWSType_PathToUnindexedFieldType();
+$request->Restriction->IsEqualTo->FieldURI->FieldURI = 'item:HasAttachments';
+//Comparing with a constance
+$request->Restriction->IsEqualTo->FieldURIOrConstant = new EWSType_FieldURIOrConstantType();
+$request->Restriction->IsEqualTo->FieldURIOrConstant->Constant->Value = true;
+```
 If you wanted to find contacts where the given name does _not_ match their surname, you would replace `$request->Restriction->IsEqualTo` with `$request->Restriction->IsNotEqualTo` and `EWSType_IsEqualToType` with `EWSType_IsNotEqualToType`.
 
 # IsGreaterThan(OrEqualTo)
