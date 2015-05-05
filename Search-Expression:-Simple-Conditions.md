@@ -132,6 +132,7 @@ $request->Restriction->IsEqualTo->FieldURIOrConstant = new EWSType_FieldURIOrCon
 $request->Restriction->IsEqualTo->FieldURIOrConstant->Constant->Value = true;
 ```
 For a complete list of available search options of FieldURI, please refer to this [Documentation](https://msdn.microsoft.com/EN-US/library/aa494315(v=exchg.150).aspx)
+
 If you wanted to find contacts where the given name does _not_ match their surname, you would replace `$request->Restriction->IsEqualTo` with `$request->Restriction->IsNotEqualTo` and `EWSType_IsEqualToType` with `EWSType_IsNotEqualToType`.
 
 # IsGreaterThan(OrEqualTo)
