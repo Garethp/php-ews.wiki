@@ -1,6 +1,6 @@
 Exchange uses two parameters Id and ChangeKey to identify items such as calendar events, contacts and so on. While the Id remains constant and defines the item, ChangeKey is updated every time an update occurs on the item. This example shows how to obtain these parameters for calendar events along with other information.
 
-```
+```php
 <?php
 
 // Define EWS
