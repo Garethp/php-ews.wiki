@@ -85,7 +85,7 @@ $request->Restriction->Excludes->Bitmask->Value = SCHOOL_HIGH;
 ```
 
 # Exists
-Exists expressions search for items that have a certain property. For example, you may only want contacts that have a custom propery you created for their favorite color. 
+Exists expressions search for items that have a certain property. For example, you may only want contacts that have a custom property you created for their favorite color. 
 
 _**Note:** Exists expressions only check to see if the property is present, not if the property is empty. It possible for a property to be both present and empty and would be returned when using an expression of this type._
 
