@@ -29,3 +29,5 @@ $request->SortOrder->FieldOrder[] = $order;
 $response = $ews->FindItem($request);
 echo '<pre>'.print_r($response, true).'</pre>';
 ```
+
+As a word of warning, this example will fail if there are more items to be returned than the server response limit allows (Exchange default is generally 1000). To ensure you always get a sensible response, always use paging. See [Email:-Get-List-By-Page-Limit](https://github.com/jamesiarmes/php-ews/wiki/Email:-Get-List-By-Page-Limit)
