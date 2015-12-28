@@ -1,4 +1,4 @@
-You can use the `EWSAutodiscover` class to detect the correct URL for you exchange server and retrieve proper client settings. The easiest way to utilize autodiscovery would be the following:
+You can use the `EWSAutodiscover` class to detect the correct URL for your exchange server and retrieve proper client settings. The easiest way to utilize autodiscovery would be the following:
 ```php
 <?php
 $ews = EWSAutodiscover::getEWS($email, $password);
