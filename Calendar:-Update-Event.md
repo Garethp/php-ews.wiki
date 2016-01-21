@@ -33,6 +33,56 @@ $field->CalendarItem = new EWSType_CalendarItemType();
 $field->CalendarItem->Start = '2013-09-12T05:00:00+00:00';
 $change->Updates->SetItemField[] = $field;
 
+// Update End Property
+$field = new SetItemFieldType();
+$field->FieldURI = new PathToUnindexedFieldType();
+$field->FieldURI->FieldURI = 'calendar:End';
+$field->CalendarItem = new CalendarItemType();
+$field->CalendarItem->End = '2013-09-13T05:00:00+00:00';
+$change->Updates->SetItemField[] = $field;
+
+// Update Body Property
+$field = new SetItemFieldType();
+$field->FieldURI = new PathToUnindexedFieldType();
+$field->FieldURI->FieldURI = 'item:Body';
+$field->CalendarItem = new CalendarItemType();
+$field->CalendarItem->Body = new BodyType();
+$field->CalendarItem->Body->BodyType = BodyTypeType::TEXT;
+$field->CalendarItem->Body->_ = 'Body Text Goes Here';
+$change->Updates->SetItemField[] = $field;
+
+// Update ReminderIsSet Property
+$field = new SetItemFieldType();
+$field->FieldURI = new PathToUnindexedFieldType();
+$field->FieldURI->FieldURI = 'item:ReminderIsSet';
+$field->CalendarItem = new CalendarItemType();
+$field->CalendarItem->ReminderIsSet = true;
+$change->Updates->SetItemField[] = $field;
+
+// Update ReminderMinutesBeforeStart Property
+$field = new SetItemFieldType();
+$field->FieldURI = new PathToUnindexedFieldType();
+$field->FieldURI->FieldURI = 'item:ReminderMinutesBeforeStart';
+$field->CalendarItem = new CalendarItemType();
+$field->CalendarItem->ReminderMinutesBeforeStart = 10;
+$change->Updates->SetItemField[] = $field;
+
+// Update LegacyFreeBusyStatus Property
+$field = new SetItemFieldType();
+$field->FieldURI = new PathToUnindexedFieldType();
+$field->FieldURI->FieldURI = 'calendar:LegacyFreeBusyStatus';
+$field->CalendarItem = new CalendarItemType();
+$field->CalendarItem->LegacyFreeBusyStatus = 'Busy';
+$change->Updates->SetItemField[] = $field;
+
+// Update Location Property
+$field = new SetItemFieldType();
+$field->FieldURI = new PathToUnindexedFieldType();
+$field->FieldURI->FieldURI = 'calendar:Location';
+$field->CalendarItem = new CalendarItemType();
+$field->CalendarItem->Location = 'Conference Room';
+$change->Updates->SetItemField[] = $field;
+
 $request->ItemChanges[] = $change;
 
 $response = $ews->UpdateItem($request);
