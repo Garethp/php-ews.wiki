@@ -47,7 +47,7 @@ $field->FieldURI = new EWSType_PathToUnindexedFieldType();
 $field->FieldURI->FieldURI = 'item:Body';
 $field->CalendarItem = new EWSType_CalendarItemType();
 $field->CalendarItem->Body = new EWSType_BodyType();
-$field->CalendarItem->Body->BodyType = BodyTypeType::TEXT;
+$field->CalendarItem->Body->BodyType = EWSType_BodyTypeType::TEXT;
 $field->CalendarItem->Body->_ = 'Body Text Goes Here';
 $change->Updates->SetItemField[] = $field;
 
