@@ -37,6 +37,7 @@ $request->TimeZone->StandardTime->Time = '02:00:00';
 $request->TimeZone->StandardTime->DayOrder = '5';
 $request->TimeZone->StandardTime->Month = '1';
 $request->TimeZone->StandardTime->DayOfWeek = 'Sunday';
+$request->TimeZone->DaylightTime = new EWSType_SerializableTimeZoneTime();
 $request->TimeZone->DaylightTime->Bias = '-60';
 $request->TimeZone->DaylightTime->Time = '02:00:00';
 $request->TimeZone->DaylightTime->DayOrder = '1';
