@@ -1,7 +1,5 @@
 ```<?php
-
 include "vendor/autoload.php";
-
 use garethp\ews\API\ExchangeAutodiscover;
 use garethp\ews\API\Exception\AutodiscoverFailed;
 use garethp\ews\API;
